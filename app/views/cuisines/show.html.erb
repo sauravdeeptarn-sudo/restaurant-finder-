@@ -1,0 +1,10 @@
+<h1><%= @cuisine.name %></h1>
+
+<h2>Restaurants</h2>
+<ul>
+  <% @cuisine.restaurants.each do |restaurant| %>
+    <li>
+      <%= link_to restaurant.name, restaurant_path(restaurant) %>
+    </li>
+  <% end %>
+</ul>

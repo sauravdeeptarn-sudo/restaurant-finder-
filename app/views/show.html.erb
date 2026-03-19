@@ -1,0 +1,22 @@
+<h1><%= @restaurant.name %></h1>
+
+<p><strong>Address:</strong> <%= @restaurant.address %></p>
+<p><strong>City:</strong> <%= @restaurant.city %></p>
+<p><strong>Rating:</strong> <%= @restaurant.rating %></p>
+
+<h2>Cuisines</h2>
+<ul>
+  <% @restaurant.cuisines.each do |cuisine| %>
+    <li>
+      <%= link_to cuisine.name, cuisine_path(cuisine) %>
+    </li>
+  <% end %>
+</ul>
+<h2>Reviews</h2>
+<ul>
+  <% @restaurant.reviews.each do |review| %>
+    <li>
+      Rating: <%= review.rating %> - <%= review.comment %>
+    </li>
+  <% end %>
+</ul>
